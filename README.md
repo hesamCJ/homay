@@ -121,83 +121,14 @@ Built from scratch with Jetpack Compose, Media3, and a custom design system insp
 ## 📱 Requirements
 
 - **Android 8.0 (API 26)** or newer
-- **~20 MB** free space (APK size)
+- **~ MB** free space (APK size)
 - No Google Play Services required
 - No internet connection required (except for optional LRCLIB lyrics)
 
 ---
 
 ## 🚀 Download
-
-The first public release is **not yet available**. When it is:
-
-- **GitHub Releases:** https://github.com/hesamCJ/homay/releases
-- **Update manifest:** https://raw.githubusercontent.com/hesamCJ/homay/main/release.json
-
----
-
-## 🔨 Build from Source
-
-### Prerequisites
-
-- **Android Studio** — Hedgehog (2023.1.1) or newer
-- **JDK 17**
-- **Android SDK** — API 34 installed
-- **Git**
-
-### Steps
-
-```bash
-# Clone the repository
-git clone https://github.com/hesamCJ/homay.git
-cd homay
-
-# Open in Android Studio
-# File → Open → select the project folder
-
-# Or build from the command line
-./gradlew assembleDebug
-
-# The APK will be at:
-# app/build/outputs/apk/debug/app-debug.apk
-Running on a device
-bash
-# Connect a device with USB debugging enabled
-adb install app/build/outputs/apk/debug/app-debug.apk
-Or press Run ▶ in Android Studio.
-
-📂 Project Structure
-text
-com.mrg.homay/
-├── app/                    Application class, DI modules
-├── core/
-│   ├── design/             Theme, components, animation
-│   ├── database/           Room database, DAOs, entities
-│   ├── media/              Media3 helpers, AudioProcessor
-│   ├── common/             Extensions, Result types
-│   └── permissions/        Permission flow helpers
-├── data/
-│   ├── local/              DataStore preferences
-│   ├── repository/         Repository implementations
-│   └── mapper/             Entity ↔ Domain mappers
-├── domain/
-│   ├── model/              Pure Kotlin data classes
-│   ├── repository/         Repository interfaces
-│   └── usecase/            Business logic
-├── feature/                UI screens by feature
-└── playback/               MediaSessionService, queue, notifications
-🤝 Contributing
-HOMAY is an independent project by MRGhesam. Contributions are welcome once the first release is out.
-
-Before submitting a PR:
-
-Open an issue first to discuss the change
-
-Follow the existing code style
-
-Add tests for new features
-
-Keep the project buildable
+install and enjoy 
 
 📄 License
 Distributed under the MIT License. See LICENSE for details.
@@ -227,4 +158,4 @@ HOMAY — موسیقی، به سبک تو
 
 Made with 💜 in Iran
 
-</div> `
+</div>

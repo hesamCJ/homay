@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>هُمای | HOMAY — موسیقی، به سبک تو</title>
+<meta name="description" content="هُمای (HOMAY)؛ پخش‌کننده اختصاصی و آفلاین موسیقی برای اندروید. طراحی Liquid Glass، اکولایزر پیشرفته و حریم خصوصی کامل. توسعه‌دهنده: MRGhesam">
+<meta property="og:type" content="website">
+<meta property="og:title" content="هُمای | HOMAY — موسیقی، به سبک تو">
+<meta property="og:description" content="پخش‌کننده اختصاصی موسیقی آفلاین ایرانی برای اندروید با طراحی Liquid Glass.">
+<meta property="og:locale" content="fa_IR">
+<meta name="theme-color" content="#07080B">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          void: '#07080B', dark: '#0D1017', surface: '#131824',
+          border: 'rgba(230, 194, 96, 0.22)',
+          gold: '#E6C260', goldLight: '#FFF2C6', goldDark: '#B89334',
+          turquoise: '#1EA896', turquoiseGlow: '#00E5C0',
+          emerald: '#10B981', crimson: '#E11D48', silver: '#E2E8F0'
+        }
+      },
+      fontFamily: {
+        vazir: ['Vazirmatn', 'Outfit', 'system-ui', 'sans-serif'],
+        sans: ['Outfit', 'Vazirmatn', 'system-ui', 'sans-serif']
+      },
+      animation: {
+        'spin-slow': 'spin 10s linear infinite',
+        'float-slow': 'float 6s ease-in-out infinite',
+        'pulse-glow': 'pulseGlow 6s ease-in-out infinite',
+        'ping-slow': 'pingSlow 2.5s cubic-bezier(0, 0, 0.2, 1) infinite'
+      },
+      keyframes: {
+        float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+        pulseGlow: { '0%,100%': { opacity: '0.3', filter: 'blur(35px)' }, '50%': { opacity: '0.65', filter: 'blur(50px)' } },
+        pingSlow: { '75%, 100%': { transform: 'scale(2)', opacity: '0' } }
+      }
+    }
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); }
+* { font-family: 'Vazirmatn', 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+html[dir="ltr"] * { font-family: 'Outfit', 'Vazirmatn', sans-serif; }
+html, body { background: #07080B; color: #E2E8F0; overflow-x: hidden; }
+body { padding-top: var(--sat); padding-bottom: var(--sab); }
+::selection { background: #E6C260; color: #07080B; }
+
+.liquid-glass {
+  background: rgba(19, 24, 36, 0.68);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(230, 194, 96, 0.2);
+  box-shadow: 0 16px 40px -10px rgba(0,0,0,.75), inset 0 1px 1px 0 rgba(255,255,255,.08);
+  transition: all .3s cubic-bezier(.16,1,.3,1);
+}
+.liquid-glass:hover {
+  border-color: rgba(230,194,96,.45);
+  box-shadow: 0 20px 50px -10px rgba(0,0,0,.85), 0 0 20px rgba(230,194,96,.15), inset 0 1px 2px 0 rgba(255,255,255,.14);
+}
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF6D6 0%, #E6C260 50%, #B89334 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.persian-pattern-bg {
+  background-image: radial-gradient(rgba(230,194,96,.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.hero-title-fluid { font-size: clamp(2rem, 5.5vw + 1rem, 4.5rem); line-height: 1.12; }
+.section-title-fluid { font-size: clamp(1.5rem, 3.2vw + .8rem, 2.75rem); line-height: 1.2; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #07080B; }
+::-webkit-scrollbar-thumb { background: #202738; border-radius: 9999px; border: 1px solid rgba(230,194,96,.2); }
+::-webkit-scrollbar-thumb:hover { background: #E6C260; }
+
+input[type=range] { -webkit-appearance: none; background: rgba(255,255,255,.12); border-radius: 9999px; height: 5px; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%;
+  background: #E6C260; box-shadow: 0 0 10px rgba(230,194,96,.9); cursor: pointer;
+}
+.vinyl-grooves {
+  background: repeating-radial-gradient(circle at 50% 50%, #0b0d13 0px, #151922 2px, #07080b 4px);
+}
+.touch-target { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+
+<body class="relative min-h-screen bg-brand-void text-slate-100 antialiased selection:bg-brand-gold selection:text-black">
+
+<!-- Ambient backdrop -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+  <div class="absolute -top-24 right-1/4 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-brand-gold/10 rounded-full blur-[90px] sm:blur-[130px] animate-pulse-glow"></div>
+  <div class="absolute top-1/3 -left-20 w-[280px] sm:w-[520px] h-[280px] sm:h-[520px] bg-brand-turquoise/10 rounded-full blur-[90px] sm:blur-[130px] animate-pulse-glow" style="animation-delay:2s"></div>
+  <div class="absolute bottom-16 right-4 w-[260px] sm:w-[460px] h-[260px] sm:h-[460px] bg-brand-crimson/5 rounded-full blur-[90px] sm:blur-[130px] animate-pulse-glow" style="animation-delay:4s"></div>
+  <div class="absolute inset-0 persian-pattern-bg opacity-35"></div>
+</div>
+
+<!-- Heritage waves canvas -->
+<div class="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
+  <canvas id="heritageWavesCanvas" class="w-full h-full opacity-40"></canvas>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-50 w-full px-2.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5" id="mainHeader">
+  <div class="max-w-7xl mx-auto rounded-2xl liquid-glass px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between shadow-2xl">
+
+    <a href="#hero" class="flex items-center gap-2 sm:gap-3 group focus:outline-none focus:ring-2 focus:ring-brand-gold/50 rounded-xl p-1" aria-label="HOMAY">
+      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-gold/25 via-brand-surface to-brand-void border border-brand-gold/40 flex items-center justify-center shadow-lg shadow-brand-gold/10 group-hover:border-brand-gold transition-colors flex-shrink-0">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-brand-gold transition-transform duration-500 group-hover:scale-110" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+          <path d="M50 20 C52 35 68 45 85 45 C70 52 62 68 62 82 C55 70 48 58 50 20 Z" fill="url(#goldGradHeader)" opacity="0.95"/>
+          <path d="M50 20 C48 35 32 45 15 45 C30 52 38 68 38 82 C45 70 52 58 50 20 Z" fill="url(#goldGradHeader)" opacity="0.95"/>
+          <circle cx="50" cy="38" r="6" fill="#FFF2C6"/>
+          <path d="M50 12 L50 24 M42 16 L46 22 M58 16 L54 22" stroke="#E6C260" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="goldGradHeader" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFF2C6"/><stop offset="0.5" stop-color="#E6C260"/><stop offset="1" stop-color="#997320"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span class="text-lg sm:text-xl font-black text-white truncate" data-i18n="brand_fa">هُمای</span>
+          <span class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded border border-brand-gold/30 bg-brand-gold/10 text-brand-gold font-mono uppercase tracking-widest flex-shrink-0">HOMAY</span>
+        </div>
+        <span class="text-[9px] sm:text-[10px] text-slate-400 hidden md:inline truncate" data-i18n="tagline">موسیقی، به سبک تو</span>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-medium text-slate-300">
+      <a href="#features" class="px-3 py-1.5 rounded-lg hover:text-brand-gold hover:bg-white/5 transition-colors" data-i18n="nav_features">ویژگی‌ها</a>
+      <a href="#simulator" class="px-3 py-1.5 rounded-lg hover:text-brand-gold hover:bg-white/5 transition-colors flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-turquoise animate-ping-slow"></span>
+        <span data-i18n="nav_preview">پیش‌نمایش زنده</span>
+      </a>
+      <a href="#platform" class="px-3 py-1.5 rounded-lg hover:text-brand-gold hover:bg-white/5 transition-colors" data-i18n="nav_platform">اندروید</a>
+      <a href="#philosophy" class="px-3 py-1.5 rounded-lg hover:text-brand-gold hover:bg-white/5 transition-colors" data-i18n="nav_story">فلسفه و اصالت</a>
+      <a href="#download" class="px-3 py-1.5 rounded-lg hover:text-brand-gold hover:bg-white/5 transition-colors" data-i18n="nav_download">دریافت</a>
+    </nav>
+
+    <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <a href="https://github.com/hesamCJ" target="_blank" rel="noopener noreferrer" class="touch-target px-2.5 py-1.5 rounded-xl border border-slate-700/80 hover:border-brand-gold/60 text-slate-200 hover:text-white transition-all flex items-center gap-1.5 text-xs bg-white/5" title="GitHub: hesamCJ" aria-label="GitHub hesamCJ">
+        <svg class="w-4 h-4 fill-current text-slate-300 flex-shrink-0" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        <span class="font-mono font-medium hidden sm:inline">hesamCJ</span>
+      </a>
+
+      <button id="ambientSoundBtn" class="touch-target p-2 sm:px-2.5 sm:py-1.5 rounded-xl border border-brand-gold/25 bg-white/5 hover:bg-brand-gold/15 text-brand-gold transition-all flex items-center gap-1.5 text-xs" title="صدای امبینت" aria-label="Toggle Ambient">
+        <span class="flex items-center gap-0.5 h-3.5" id="soundBars">
+          <span class="w-0.5 h-2 bg-brand-gold rounded-full"></span>
+          <span class="w-0.5 h-3.5 bg-brand-gold rounded-full"></span>
+          <span class="w-0.5 h-1.5 bg-brand-gold rounded-full"></span>
+        </span>
+        <span class="hidden xl:inline" data-i18n="ambient_btn">صدای امبینت</span>
+      </button>
+
+      <button id="langToggleBtn" class="touch-target px-2.5 py-1.5 rounded-xl border border-brand-gold/40 bg-brand-gold/10 hover:bg-brand-gold/20 text-xs font-mono font-bold text-brand-gold transition-all flex items-center gap-1" aria-label="Switch Language">
+        <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        <span id="langLabel">EN</span>
+      </button>
+
+      <a href="https://t.me/MRGhesamr" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-void text-xs font-bold shadow-lg shadow-brand-gold/20 hover:brightness-110 active:scale-95 transition-all flex-shrink-0">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.89 8.9c-.14.65-.53.81-1.07.5l-2.9-2.14-1.4 1.35c-.15.16-.28.29-.58.29l.21-2.97 5.4-4.88c.24-.21-.05-.33-.37-.12l-6.68 4.2-2.88-.9c-.63-.2-.64-.63.13-.93l11.26-4.34c.52-.19.98.12.79.94z"/></svg>
+        <span>@MRGhesamr</span>
+      </a>
+
+      <button id="mobileMenuBtn" class="touch-target lg:hidden p-2 rounded-xl border border-slate-700 text-slate-300 hover:text-white" aria-label="منوی سایت" aria-expanded="false">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div id="mobileDrawer" class="hidden lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl liquid-glass p-4 border border-brand-gold/30 shadow-2xl">
+    <div class="flex flex-col gap-2.5 text-sm">
+      <a href="#features" class="py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200" data-i18n="nav_features">ویژگی‌ها</a>
+      <a href="#simulator" class="py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200 flex items-center justify-between" onclick="closeMobileMenu()">
+        <span data-i18n="nav_preview">پیش‌نمایش زنده</span>
+        <span class="w-2 h-2 rounded-full bg-brand-turquoise animate-pulse"></span>
+      </a>
+      <a href="#platform" class="py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200" data-i18n="nav_platform">اندروید</a>
+      <a href="#philosophy" class="py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200" data-i18n="nav_story">فلسفه و اصالت</a>
+      <a href="#download" class="py-2.5 px-3 rounded-xl hover:bg-white/5 text-slate-200" data-i18n="nav_download">دریافت</a>
+      <hr class="border-white/10 my-1">
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <a href="https://github.com/hesamCJ" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200 flex items-center justify-center gap-2 font-mono">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span>hesamCJ</span>
+        </a>
+        <a href="https://t.me/MRGhesamr" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-void text-xs font-bold flex items-center justify-center gap-1.5">
+          <span>@MRGhesamr</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="w-full relative z-10">
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="relative pt-6 sm:pt-16 pb-16 sm:pb-28 px-3 sm:px-6 lg:px-8 overflow-hidden">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+    <div class="lg:col-span-7 flex flex-col items-start space-y-4 sm:space-y-6 text-start w-full reveal">
+
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full liquid-glass border border-brand-gold/30 text-brand-gold text-[11px] sm:text-xs font-medium max-w-full">
+        <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse flex-shrink-0"></span>
+        <span class="truncate" data-i18n="hero_badge">نسل نو پخش‌کننده موسیقی آفلاین ایرانی</span>
+        <span class="text-slate-500 hidden sm:inline">|</span>
+        <span class="text-slate-300 font-mono text-[10px] hidden sm:inline flex-shrink-0">Android</span>
+      </div>
+
+      <h1 class="hero-title-fluid font-black tracking-tight text-white w-full">
+        <span class="block gold-gradient-text" data-i18n="hero_title_1">هُمای؛</span>
+        <span class="block mt-1 font-bold" data-i18n="hero_title_2">موسیقی، به سبک تو</span>
+      </h1>
+
+      <p class="text-sm sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl font-light" data-i18n="hero_desc">
+        تجربه‌ای ناب و بدون وابستگی به اینترنت و سرویس‌های ابری. هُمای با معماری بومی، طراحی شیشه‌ای سیال (Liquid Glass)، اکولایزر اختصاصی و مدیریت هوشمند فایل‌ها، حس اصیل و واقعی مالکیت موسیقی را به شما بازمی‌گرداند.
+      </p>
+
+      <div class="flex items-center gap-3 py-2 px-4 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 w-full sm:w-auto">
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50"></span>
+          <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+          <span class="w-2 h-2 rounded-full bg-rose-500 shadow-sm shadow-rose-500/50"></span>
+        </div>
+        <span class="leading-snug" data-i18n="heritage_badge">برخاسته از نغمه‌های کهن ایران با نگاهی جسورانه به فناوری فردا</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2 w-full">
+        <button onclick="openDevModal()" class="touch-target px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-void font-bold text-sm shadow-xl shadow-brand-gold/20 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.996-3.4572c.1557-.2696.0633-.614-.2064-.7696-.269-.1557-.6135-.0633-.7692.2063l-2.0309 3.5177C15.3142 8.2325 13.708 7.9 12 7.9s-3.3142.3325-4.871 1.0186L5.098 5.4009c-.1557-.2696-.5002-.362-.7692-.2063-.2697.1556-.3621.5-.2064.7696l1.996 3.4572C2.6884 11.2868.3994 14.7931 0 19.0984h24c-.3994-4.3053-2.6884-7.8116-6.1185-9.777"/></svg>
+          <span class="truncate" data-i18n="hero_cta_android">نسخه اندروید (به‌زودی)</span>
+        </button>
+
+        <a href="#simulator" class="touch-target px-5 py-3.5 rounded-xl liquid-glass border border-brand-gold/40 text-slate-100 font-bold text-sm hover:border-brand-gold hover:text-brand-gold active:scale-95 transition-all flex items-center justify-center gap-2">
+          <span data-i18n="hero_cta_explore">تست زنده شبیه‌ساز</span>
+          <svg class="w-4 h-4 transform rtl:rotate-180 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-white/10 w-full text-xs text-slate-400">
+        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span data-i18n="badge_offline">۱۰۰٪ آفلاین و محلی</span></div>
+        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span data-i18n="badge_no_ads">بدون تبلیغات و ردیابی</span></div>
+        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span data-i18n="badge_liquid">رابط Liquid Glass</span></div>
+      </div>
+    </div>
+
+    <!-- Phone mockup -->
+    <div class="lg:col-span-5 flex justify-center items-center relative w-full mt-4 lg:mt-0 reveal">
+      <div class="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-brand-gold/20 via-brand-turquoise/15 to-transparent blur-3xl -z-10 animate-pulse-glow"></div>
+
+      <div class="relative w-full max-w-[280px] sm:max-w-[340px] rounded-[42px] p-3 bg-gradient-to-b from-slate-700 via-slate-900 to-black border-2 border-brand-gold/40 shadow-2xl shadow-brand-gold/20 transform hover:-translate-y-1.5 transition-transform duration-700 mx-auto">
+        <div class="absolute inset-0 rounded-[40px] pointer-events-none bg-gradient-to-tr from-white/0 via-white/5 to-transparent z-30"></div>
+
+        <div class="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-full z-40 flex items-center justify-between px-3 border border-white/10">
+          <div class="w-2 h-2 rounded-full bg-[#111] border border-white/20"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-ping-slow"></div>
+        </div>
+
+        <div class="relative rounded-[34px] bg-brand-void overflow-hidden pt-9 pb-5 px-4 flex flex-col justify-between h-[560px] border border-white/10">
+          <div class="flex justify-between items-center text-[10px] text-slate-400 px-1 font-mono">
+            <span>HOMAY OS</span>
+            <span class="flex items-center gap-1"><span>FLAC 24-bit</span><div class="w-3.5 h-2 border border-slate-400 rounded-sm p-0.5"><div class="w-full h-full bg-brand-gold"></div></div></span>
+          </div>
+
+          <div class="flex justify-between items-center mt-3">
+            <button class="p-2 rounded-full bg-white/5 border border-white/10 text-slate-300"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+            <div class="text-center min-w-0 px-2">
+              <span class="text-[10px] uppercase tracking-widest text-brand-gold font-mono block truncate" data-i18n="mockup_header_sub">آرشیو محلی هُمای</span>
+              <h4 class="text-xs font-bold text-white truncate" data-i18n="mockup_header_title">دستگاه همایون</h4>
+            </div>
+            <button class="p-2 rounded-full bg-white/5 border border-white/10 text-slate-300"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01"/></svg></button>
+          </div>
+
+          <div class="relative my-auto flex items-center justify-center py-3">
+            <div class="absolute w-44 h-44 rounded-full bg-brand-gold/15 blur-xl"></div>
+            <div class="w-44 h-44 rounded-full vinyl-grooves border-2 border-brand-gold/30 shadow-2xl flex items-center justify-center animate-spin-slow relative">
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-gold to-brand-goldDark p-0.5 shadow-inner">
+                <div class="w-full h-full rounded-full bg-brand-void flex flex-col items-center justify-center text-center p-1">
+                  <span class="text-[9px] text-brand-gold font-bold">هُمای</span>
+                  <span class="text-[7px] text-slate-400 font-mono">OFFLINE</span>
+                  <div class="w-2 h-2 rounded-full bg-black border border-brand-gold mt-0.5"></div>
+                </div>
+              </div>
+            </div>
+            <div class="absolute -bottom-1 -left-1 w-32 rounded-2xl liquid-glass p-2 border border-brand-gold/40 shadow-xl">
+              <div class="relative z-10">
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-brand-gold/20 text-brand-gold font-mono" data-i18n="mockup_badge">بی‌کلام</span>
+                <p class="text-[11px] font-bold text-white mt-1 leading-tight truncate" data-i18n="mockup_song">پرواز سیمرغ</p>
+                <p class="text-[9px] text-slate-400 truncate" data-i18n="mockup_artist">شاهکار سنتی ایران</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center px-1 mt-1">
+            <h3 class="text-sm font-bold text-white truncate" data-i18n="mockup_now_playing">نغمه‌های ماندگار</h3>
+            <p class="text-[10px] text-slate-400 mt-0.5 truncate" data-i18n="mockup_storage_label">آرشیو شخصی حافظه دستگاه</p>
+          </div>
+
+          <div class="mt-3 px-1">
+            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="w-3/5 h-full bg-gradient-to-r from-brand-turquoise via-brand-gold to-brand-goldLight rounded-full"></div></div>
+            <div class="flex justify-between text-[9px] text-slate-400 mt-1 font-mono"><span>02:34</span><span>-01:48</span></div>
+          </div>
+
+          <div class="mt-2 rounded-2xl liquid-glass py-2 px-3 border border-brand-gold/20 flex items-center justify-between shadow-lg">
+            <button class="text-slate-400 hover:text-white p-1"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+            <button class="w-10 h-10 rounded-full bg-brand-gold text-brand-void flex items-center justify-center shadow-lg shadow-brand-gold/30 hover:scale-105 transition-transform"><svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="text-slate-400 hover:text-white p-1"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+            <button class="text-brand-turquoise hover:text-white p-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg></button>
+          </div>
+
+          <div class="w-24 h-1 bg-white/20 rounded-full mx-auto mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features" class="py-16 sm:py-24 px-3 sm:px-6 lg:px-8 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14 reveal">
+      <span class="text-xs font-mono uppercase tracking-widest text-brand-gold px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/20 inline-block mb-3" data-i18n="feat_badge">امکانات و معماری فنی</span>
+      <h2 class="section-title-fluid font-black text-white" data-i18n="feat_title">طراحی‌شده برای عاشقان واقعی موسیقی</h2>
+      <p class="text-slate-400 text-sm mt-3" data-i18n="feat_subtitle">ده بخش اساسی هُمای با وسواس مهندسی و هویت بصری اصیل بازطراحی شده است تا تجربه‌ای فراتر از پخش‌کننده‌های معمولی خلق شود.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+
+      <div class="liquid-glass rounded-3xl p-5 flex flex-col justify-between group reveal">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-3.5 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M3 3l18 18"/></svg></div>
+          <h3 class="text-base font-bold text-white mb-1.5 group-hover:text-brand-gold transition-colors" data-i18n="f1_title">۱۰۰٪ آفلاین و مستقل</h3>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="f1_desc">بدون نیاز به ثبت‌نام اجباری، حساب ابری یا اینترنت. فایل‌های صوتی شما همیشه در دسترس است.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-3xl p-5 flex flex-col justify-between group reveal">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-brand-turquoise/15 border border-brand-turquoise/30 flex items-center justify-center text-brand-turquoise mb-3.5 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg></div>
+          <h3 class="text-base font-bold text-white mb-1.5 group-hover:text-brand-turquoise transition-colors" data-i18n="f2_title">آرشیو و کتابخانه هوشمند</h3>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="f2_desc">دسته‌بندی هوشمند بر اساس پوشه، هنرمند، آلبوم، دستگاه‌های موسیقی و تاریخچه آهنگ‌ها.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-3xl p-5 flex flex-col justify-between group reveal">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 mb-3.5 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h7"/></svg></div>
+          <h3 class="text-base font-bold text-white mb-1.5 group-hover:text-rose-400 transition-colors" data-i18n="f3_title">پلی‌لیست‌ها و صف پخش</h3>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="f3_desc">ایجاد، شخصی‌سازی، مرتب‌سازی صف با کشیدن و رها کردن و دسترسی به آهنگ‌های محبوب.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-3xl p-5 flex flex-col justify-between group reveal">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-3.5 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg></div>
+          <h3 class="text-base font-bold text-white mb-1.5 group-hover:text-purple-400 transition-colors" data-i18n="f4_title">طراحی شیشه‌ای Liquid Glass</h3>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="f4_desc">بلور سینمایی، نورپردازی بازتابی متناسب با رنگ کاور آلبوم و خطوط زرین چشم‌نواز.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-3xl p-5 flex flex-col justify-between group reveal">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-brand-emerald/15 border border-brand-emerald/30 flex items-center justify-center text-brand-emerald mb-3.5 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg></div>
+          <h3 class="text-base font-bold text-white mb-1.5 group-hover:text-brand-emerald transition-colors" data-i18n="f5_title">طیف‌نگار و ویژوالایزر صوتی</h3>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="f5_desc">انیمیشن‌های واکنش‌گرا به ضرباهنگ موسیقی متناسب با موتور پخش زنده.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-3xl p-5 flex flex-col justify-between group reveal">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3.5 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+          <h3 class="text-base font-bold text-white mb-1.5 group-hover:text-amber-400 transition-colors" data-i18n="f6_title">متن ترانه‌های همگام (LRC)</h3>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="f6_desc">پشتیبانی از متن‌های همگام کارائوکه و متون تعبیه‌شده در تگ‌های صوتی با پیمایش روان.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-3xl p-5 flex flex-col justify-between group reveal">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-3.5 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <h3 class="text-base font-bold text-white mb-1.5 group-hover:text-cyan-400 transition-colors" data-i18n="f7_title">پیشنهادات هوشمند محلی</h3>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="f7_desc">کشف مجدد قطعات بر اساس عادات شنیداری شما بدون نیاز به اتصال به اینترنت.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-3xl p-5 flex flex-col justify-between group reveal">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-amber-600/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-3.5 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg></div>
+          <h3 class="text-base font-bold text-white mb-1.5 group-hover:text-amber-300 transition-colors" data-i18n="f8_title">کنترل‌های پیشرفته صدا</h3>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="f8_desc">پخش بدون شکاف (Gapless)، تایمر خواب، تغییر سرعت و تنظیم بالانس کانال‌ها.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-3xl p-5 flex flex-col justify-between group reveal">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-3.5 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
+          <h3 class="text-base font-bold text-white mb-1.5 group-hover:text-brand-gold transition-colors" data-i18n="f9_title">حریم خصوصی و عدم رهگیری</h3>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="f9_desc">اطلاعات منحصراً روی گوشی شما باقی می‌ماند. صفر درصد ارسال اطلاعات به خارج.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-3xl p-5 flex flex-col justify-between group reveal">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 mb-3.5 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+          <h3 class="text-base font-bold text-white mb-1.5 group-hover:text-blue-400 transition-colors" data-i18n="f10_title">بهینه‌سازی برای اندروید</h3>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="f10_desc">یکپارچگی با نوتیفیکیشن، ویجت‌های صفحه قفل و کنترل‌های Media Style اندروید ۱۳ تا ۱۵.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANDROID PLATFORM SECTION ============ -->
+<section id="platform" class="py-16 sm:py-24 px-3 sm:px-6 lg:px-8 relative border-t border-white/5">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14 reveal">
+      <span class="text-xs font-mono uppercase tracking-widest text-brand-emerald px-3 py-1 rounded-full bg-brand-emerald/10 border border-brand-emerald/20 inline-block mb-3" data-i18n="plat_badge">پلتفرم اختصاصی</span>
+      <h2 class="section-title-fluid font-extrabold text-white" data-i18n="plat_title">هُمای برای اندروید</h2>
+      <p class="text-slate-400 text-sm mt-3" data-i18n="plat_subtitle">هُمای برای اندروید به‌صورت اختصاصی با معماری بومی Kotlin طراحی می‌شود تا حداکثر کارایی باتری و کیفیت صدای بی‌نقص (Hi-Res) را تضمین کند.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+      <div class="lg:col-span-7 space-y-5 reveal">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-brand-emerald/10 border border-brand-emerald/30 flex items-center justify-center text-brand-emerald flex-shrink-0">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.996-3.4572c.1557-.2696.0633-.614-.2064-.7696-.269-.1557-.6135-.0633-.7692.2063l-2.0309 3.5177C15.3142 8.2325 13.708 7.9 12 7.9s-3.3142.3325-4.871 1.0186L5.098 5.4009c-.1557-.2696-.5002-.362-.7692-.2063-.2697.1556-.3621.5-.2064.7696l1.996 3.4572C2.6884 11.2868.3994 14.7931 0 19.0984h24c-.3994-4.3053-2.6884-7.8116-6.1185-9.777"/></svg>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-white" data-i18n="android_title">HOMAY برای اندروید</h3>
+            <span class="text-xs text-brand-gold font-mono px-2 py-0.5 rounded bg-brand-gold/10 border border-brand-gold/20 inline-block mt-1" data-i18n="status_beta_soon">وضعیت: در حال توسعه فعال — به‌زودی</span>
+          </div>
+        </div>
+
+        <p class="text-slate-300 leading-relaxed text-sm sm:text-base" data-i18n="android_desc">
+          در اندروید، هُمای از نهایت آزادی سیستم‌عامل برای اسکن سریع دایرکتوری‌های سفارشی، کارت حافظه (SD Card)، مدیریت همگام پوشه‌ها، ویجت‌های تعاملی صفحه قفل، و اتصال مستقیم به اکولایزر سیستم بهره می‌برد.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-start gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-brand-emerald mt-1.5 flex-shrink-0"></span>
+            <div><strong class="text-white block" data-i18n="and_f1_title">پیمایش پوشه‌ای (Folder Browsing)</strong><span class="text-slate-400" data-i18n="and_f1_desc">امکان تعریف مسیرهای محلی اختصاصی و کارت حافظه</span></div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-start gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-brand-emerald mt-1.5 flex-shrink-0"></span>
+            <div><strong class="text-white block" data-i18n="and_f2_title">کنترل کامل نوتیفیکیشن و قفل</strong><span class="text-slate-400" data-i18n="and_f2_desc">Media Notification یکپارچه با Android 13/14/15</span></div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-start gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-brand-emerald mt-1.5 flex-shrink-0"></span>
+            <div><strong class="text-white block" data-i18n="and_f3_title">پخش در پس‌زمینه بدون افت کیفیت</strong><span class="text-slate-400" data-i18n="and_f3_desc">سرویس بهینه‌سازی‌شده برای عدم تخلیه باتری</span></div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-start gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-brand-emerald mt-1.5 flex-shrink-0"></span>
+            <div><strong class="text-white block" data-i18n="and_f4_title">هماهنگی با متن ترانه‌های LRC</strong><span class="text-slate-400" data-i18n="and_f4_desc">تشخیص خودکار فایل‌های lrc محلی</span></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-2">
+          <button onclick="openDevModal()" class="touch-target px-5 py-3 rounded-xl bg-brand-gold text-brand-void font-bold text-xs hover:brightness-110 shadow-lg shadow-brand-gold/20 flex items-center justify-center gap-2 w-full sm:w-auto">
+            <span data-i18n="btn_notify_android">اطلاع‌رسانی انتشار بتا (به‌زودی)</span>
+            <svg class="w-4 h-4 transform rtl:rotate-180 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+          <span class="text-xs text-slate-400 font-mono" data-i18n="android_pkg">توزیع: APK مستقل و امن</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex justify-center w-full reveal">
+        <div class="w-full max-w-sm rounded-3xl liquid-glass p-5 border border-brand-emerald/30 relative">
+          <div class="flex justify-between items-center pb-3 border-b border-white/10 text-xs">
+            <span class="font-bold text-slate-200" data-i18n="and_mock_sub">اندروید ۸ تا ۱۵ پشتیبانی کامل</span>
+            <span class="text-brand-emerald font-mono">Hi-Res Audio Engine</span>
+          </div>
+
+          <div class="mt-4 p-3.5 rounded-2xl bg-black/60 border border-white/10">
+            <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2">
+              <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span><span data-i18n="and_notif_title">هُمای | در حال پخش</span></span>
+              <span class="font-mono text-[10px]">FLAC 96kHz</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-gold to-amber-800 p-2 text-brand-void font-black text-xs flex items-center justify-center flex-shrink-0">HOMAY</div>
+              <div class="flex-1 min-w-0 text-start">
+                <h5 class="text-xs font-bold text-white truncate" data-i18n="and_notif_song">سرانداز — پرویز مشکاتیان</h5>
+                <p class="text-[10px] text-slate-400 truncate" data-i18n="and_notif_album">آلبوم دستان | دستگاه چهارگاه</p>
+              </div>
+              <div class="flex items-center gap-1 flex-shrink-0">
+                <button class="p-1 text-slate-300 hover:text-brand-gold"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+                <button class="p-1 text-brand-gold"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-2 text-xs">
+            <div class="text-[11px] text-slate-400 flex items-center justify-between"><span data-i18n="and_folders_label">پوشه‌های اسکن‌شده اخیر</span><span class="text-brand-gold font-mono text-[10px]">Auto-Sync</span></div>
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0">
+                <svg class="w-4 h-4 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                <span class="text-slate-200 font-mono text-[11px] truncate">/Music/Traditional/Dastan</span>
+              </div>
+              <span class="text-[10px] text-slate-400 font-mono flex-shrink-0 ml-2">142 track</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIMULATOR ============ -->
+<section id="simulator" class="py-16 sm:py-24 px-3 sm:px-6 lg:px-8 bg-gradient-to-b from-brand-void via-brand-dark to-brand-void relative border-t border-b border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14 reveal">
+      <span class="text-xs font-mono uppercase tracking-widest text-brand-turquoise px-3 py-1 rounded-full bg-brand-turquoise/10 border border-brand-turquoise/20 inline-block mb-3" data-i18n="sim_badge">تجربه لمسی و تعاملی</span>
+      <h2 class="section-title-fluid font-black text-white" data-i18n="sim_title">شبیه‌ساز زنده نرم‌افزار هُمای</h2>
+      <p class="text-slate-400 text-sm mt-3" data-i18n="sim_subtitle">صفحات مختلف را ورق بزنید، دکمه پخش را فشار دهید تا نوای آرامش‌بخش سنتور و سازهای تار ایرانی به گوش برسد و ویژوالایزر زنده به حرکت درآید!</p>
+    </div>
+
+    <div class="w-full max-w-[300px] sm:max-w-[360px] mx-auto reveal">
+      <div class="rounded-[46px] p-3.5 bg-gradient-to-b from-slate-700 via-slate-900 to-black border-2 border-brand-gold/30 shadow-[0_0_50px_-15px_rgba(230,194,96,0.3)] relative">
+
+        <div class="absolute top-6 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-40 flex items-center justify-between px-3 border border-white/10 shadow-lg">
+          <div class="w-2 h-2 rounded-full bg-slate-900 border border-white/20"></div>
+          <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-pulse"></span><span class="text-[8px] text-brand-gold font-mono">HOMAY</span></div>
+        </div>
+
+        <div class="rounded-[38px] bg-brand-void overflow-hidden flex flex-col justify-between h-[620px] border border-white/10 relative">
+
+          <div class="pt-8 px-4 pb-2 flex justify-between items-center text-xs text-slate-400 border-b border-white/5">
+            <span class="font-mono text-[10px] text-brand-gold font-bold">HOMAY v1.0</span>
+            <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl text-[10px]">
+              <button onclick="switchSimScreen('player')" id="simTab-player" class="px-2 py-1 rounded-lg bg-brand-gold text-brand-void font-bold transition-all" data-i18n="sim_tab_player">پخش</button>
+              <button onclick="switchSimScreen('lyrics')" id="simTab-lyrics" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-all" data-i18n="sim_tab_lyrics">متن</button>
+              <button onclick="switchSimScreen('library')" id="simTab-library" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-all" data-i18n="sim_tab_library">آرشیو</button>
+              <button onclick="switchSimScreen('playlists')" id="simTab-playlists" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-all" data-i18n="sim_tab_playlists">لیست‌ها</button>
+            </div>
+          </div>
+
+          <!-- Screen 1: Player -->
+          <div id="simScreen-player" class="flex-1 flex flex-col justify-between p-5 overflow-hidden">
+            <div class="relative my-auto flex flex-col items-center justify-center">
+              <div class="relative w-44 h-44 rounded-full vinyl-grooves border-2 border-brand-gold/40 shadow-2xl flex items-center justify-center transition-all duration-700" id="simVinylDisc">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-brand-gold via-amber-700 to-brand-surface p-1 shadow-inner flex items-center justify-center text-center">
+                  <div class="w-full h-full rounded-full bg-brand-void flex flex-col items-center justify-center p-1 border border-brand-gold/30">
+                    <span class="text-[10px] font-bold text-brand-gold">هُمای</span>
+                    <div class="w-2 h-2 rounded-full bg-black border border-brand-gold mt-0.5"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="w-full h-12 mt-4 px-2"><canvas id="simAudioCanvas" class="w-full h-full"></canvas></div>
+            </div>
+
+            <div class="text-center mt-1 px-1">
+              <h4 class="text-sm font-bold text-white tracking-wide truncate" id="simTrackTitle">سرود جاودانگی — سه‌تار و سنتور</h4>
+              <p class="text-[11px] text-brand-gold/80 mt-0.5 truncate" id="simTrackArtist">موسیقی دستگاهی ایران | گوشه همایون</p>
+            </div>
+
+            <div class="mt-3 px-1">
+              <input type="range" min="0" max="100" value="38" id="simScrubber" class="w-full cursor-pointer accent-brand-gold" oninput="updateScrubberProgress(this.value)">
+              <div class="flex justify-between text-[10px] text-slate-400 font-mono mt-1"><span id="simTimeElapsed">01:42</span><span id="simTimeTotal">04:26</span></div>
+            </div>
+
+            <div class="mt-2 rounded-2xl liquid-glass py-2 px-4 flex items-center justify-between border border-brand-gold/25 shadow-xl">
+              <button class="touch-target text-slate-400 hover:text-brand-gold p-1" title="Shuffle"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H4v-4m0 0l5-5m7 1h4v4m0 0l-5 5M4 8h4m8 8h4"/></svg></button>
+              <button onclick="simPrevTrack()" class="touch-target text-slate-300 hover:text-white p-1" title="Previous"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+              <button id="simPlayBtn" onclick="toggleSimAudio()" class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-gold to-brand-goldDark text-brand-void flex items-center justify-center shadow-lg shadow-brand-gold/30 hover:scale-105 active:scale-95 transition-transform" title="Play/Pause">
+                <svg id="simPlayIcon" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="simPauseIcon" class="w-6 h-6 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <button onclick="simNextTrack()" class="touch-target text-slate-300 hover:text-white p-1" title="Next"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+              <button class="touch-target text-slate-400 hover:text-brand-gold p-1" title="Repeat"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></button>
+            </div>
+          </div>
+
+          <!-- Screen 2: Lyrics -->
+          <div id="simScreen-lyrics" class="hidden flex-1 flex flex-col justify-between p-5 overflow-y-auto">
+            <div class="text-center pb-2 border-b border-white/5">
+              <span class="text-[10px] text-brand-gold font-mono" data-i18n="sim_lyrics_badge">متن همگام‌سازی‌شده (LRC)</span>
+              <h5 class="text-xs font-bold text-white truncate mt-1" data-i18n="sim_lyrics_poet">شعر: مولانا / آواز: همایون</h5>
+            </div>
+            <div class="space-y-4 py-6 text-center text-xs" id="simLyricsContainer"></div>
+            <div class="text-center pt-2"><span class="text-[10px] text-slate-500" data-i18n="sim_lyrics_sync_note">پیمایش خودکار مطابق با ضرباهنگ آهنگ</span></div>
+          </div>
+
+          <!-- Screen 3: Library -->
+          <div id="simScreen-library" class="hidden flex-1 flex flex-col p-4 overflow-y-auto space-y-2 text-start">
+            <div class="flex items-center justify-between pb-2 border-b border-white/10">
+              <span class="text-xs font-bold text-white" data-i18n="sim_lib_title">آرشیو محلی (دستگاه)</span>
+              <span class="text-[10px] text-brand-gold font-mono">534 Tracks</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0"><svg class="w-4 h-4 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg><span class="text-xs text-white truncate" data-i18n="sim_folder1">موسیقی سنتی و اصیل</span></div>
+              <span class="text-[10px] text-slate-400 font-mono ml-2">128</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0"><svg class="w-4 h-4 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg><span class="text-xs text-white truncate" data-i18n="sim_folder2">تکنوازی تار و سنتور</span></div>
+              <span class="text-[10px] text-slate-400 font-mono ml-2">84</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 cursor-pointer flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0"><svg class="w-4 h-4 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg><span class="text-xs text-white truncate" data-i18n="sim_folder3">کلاسیک و ارکسترال</span></div>
+              <span class="text-[10px] text-slate-400 font-mono ml-2">62</span>
+            </div>
+            <div class="pt-2">
+              <span class="text-[10px] text-slate-400 block mb-1.5" data-i18n="sim_recent_label">قطعات اخیراً اسکن‌شده:</span>
+              <div class="space-y-1.5 text-xs">
+                <div class="p-2 rounded-lg bg-black/40 flex items-center justify-between"><span class="text-slate-200 truncate" data-i18n="sim_recent1">۱. تصنیف شیدایی — شجریان</span><span class="text-[9px] text-brand-gold font-mono ml-2">FLAC</span></div>
+                <div class="p-2 rounded-lg bg-black/40 flex items-center justify-between"><span class="text-slate-200 truncate" data-i18n="sim_recent2">۲. بوی نوروز — کیهان کلهر</span><span class="text-[9px] text-brand-gold font-mono ml-2">320k</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Screen 4: Playlists -->
+          <div id="simScreen-playlists" class="hidden flex-1 flex flex-col p-4 overflow-y-auto space-y-2 text-start">
+            <div class="flex items-center justify-between pb-2 border-b border-white/10">
+              <span class="text-xs font-bold text-white" data-i18n="sim_pl_title">پلی‌لیست‌های اختصاصی</span>
+              <button class="text-[10px] text-brand-gold px-2 py-0.5 rounded bg-brand-gold/10" data-i18n="sim_pl_new">+ جدید</button>
+            </div>
+            <div class="p-3 rounded-2xl liquid-glass border border-brand-gold/20 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-gold to-amber-700 flex items-center justify-center text-brand-void font-bold text-xs flex-shrink-0">★</div>
+              <div class="flex-1 min-w-0"><h6 class="text-xs font-bold text-white truncate" data-i18n="sim_pl1">محبوب‌ترین‌های من (Favorites)</h6><p class="text-[10px] text-slate-400 font-mono">42 tracks</p></div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-turquoise to-slate-900 flex items-center justify-center text-brand-turquoise font-bold text-xs flex-shrink-0">♪</div>
+              <div class="flex-1 min-w-0"><h6 class="text-xs font-bold text-white truncate" data-i18n="sim_pl2">آرامش شبانه</h6><p class="text-[10px] text-slate-400 font-mono">18 tracks</p></div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-slate-900 flex items-center justify-center text-rose-300 font-bold text-xs flex-shrink-0">✦</div>
+              <div class="flex-1 min-w-0"><h6 class="text-xs font-bold text-white truncate" data-i18n="sim_pl3">تمرکز، طراحی و کدنویسی</h6><p class="text-[10px] text-slate-400 font-mono">35 tracks</p></div>
+            </div>
+          </div>
+
+          <div class="p-2 border-t border-white/10 bg-black/40 flex items-center justify-around text-[10px] text-slate-400">
+            <button onclick="switchSimScreen('player')" class="touch-target flex flex-col items-center gap-0.5 hover:text-brand-gold"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg><span data-i18n="sim_nav_player">پخش‌کننده</span></button>
+            <button onclick="switchSimScreen('library')" class="touch-target flex flex-col items-center gap-0.5 hover:text-brand-gold"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg><span data-i18n="sim_nav_folders">پوشه‌ها</span></button>
+            <button onclick="switchSimScreen('playlists')" class="touch-target flex flex-col items-center gap-0.5 hover:text-brand-gold"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h7"/></svg><span data-i18n="sim_nav_playlists">لیست‌ها</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4 text-xs text-slate-400">
+        <span data-i18n="sim_audio_note">موتور صوتی وب به صورت زنده آکوردهای همایون و چهارگاه را شبیه‌سازی می‌کند.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHILOSOPHY ============ -->
+<section id="philosophy" class="py-16 sm:py-24 px-3 sm:px-6 lg:px-8 relative">
+  <div class="max-w-5xl mx-auto">
+    <div class="rounded-3xl liquid-glass p-6 sm:p-12 md:p-14 border border-brand-gold/30 relative overflow-hidden text-center reveal">
+      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="w-14 h-14 rounded-2xl bg-brand-gold/20 border border-brand-gold/40 mx-auto flex items-center justify-center text-brand-gold mb-8 shadow-xl">
+        <svg class="w-8 h-8" viewBox="0 0 100 100" fill="currentColor"><path d="M50 15 C55 35 70 45 88 45 C70 55 60 70 60 85 C52 70 45 55 50 15 Z"/><path d="M50 15 C45 35 30 45 12 45 C30 55 40 70 40 85 C48 70 55 55 50 15 Z"/></svg>
+      </div>
+
+      <blockquote class="text-xl sm:text-3xl font-extrabold text-white leading-relaxed tracking-tight max-w-3xl mx-auto" data-i18n="story_quote">«هُمای برای موسیقی‌ای ساخته می‌شود که متعلق به خود توست؛ تجربه‌ای شخصی، آفلاین و متفاوت، با الهام از هویت ایرانی و نگاهی به آینده.»</blockquote>
+
+      <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-brand-gold to-transparent mx-auto my-8"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-start mt-8">
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+          <span class="text-brand-gold font-mono font-black text-sm block mb-1">۰۱ / 01</span>
+          <h4 class="text-sm font-bold text-white mb-1.5" data-i18n="p1_title">بدون وابستگی به اینترنت</h4>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="p1_desc">موسیقی باید در سفر، کوهستان یا هنگام قطعی اینترنت بدون لکنت پخش شود.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+          <span class="text-brand-gold font-mono font-black text-sm block mb-1">۰۲ / 02</span>
+          <h4 class="text-sm font-bold text-white mb-1.5" data-i18n="p2_title">تجربه شخصی و قابل‌تنظیم</h4>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="p2_desc">کنترل کامل اکولایزر، تم ظاهری، برچسب‌ها و پوشه‌بندی مطابق سلیقه شما.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+          <span class="text-brand-gold font-mono font-black text-sm block mb-1">۰۳ / 03</span>
+          <h4 class="text-sm font-bold text-white mb-1.5" data-i18n="p3_title">هویت ایرانی با زبان مدرن</h4>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="p3_desc">طراحی اصیل، وقار ایرانی و استفاده هوشمندانه از امواج صوتی سبز، سپید و سرخ.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+          <span class="text-brand-gold font-mono font-black text-sm block mb-1">۰۴ / 04</span>
+          <h4 class="text-sm font-bold text-white mb-1.5" data-i18n="p4_title">حریم خصوصی و مالکیت داده</h4>
+          <p class="text-slate-400 text-xs leading-relaxed" data-i18n="p4_desc">هیچ داده‌ای فروخته نمی‌شود، هیچ ردیابی پنهانی و هوش مصنوعی ابری وجود ندارد.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section id="download" class="py-16 sm:py-24 px-3 sm:px-6 lg:px-8 border-t border-white/5 bg-brand-surface/40 relative">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14 reveal">
+      <span class="text-xs font-mono uppercase tracking-widest text-brand-gold px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/20 inline-block mb-3" data-i18n="dl_badge">وضعیت انتشار و دریافت</span>
+      <h2 class="section-title-fluid font-black text-white" data-i18n="dl_title">دریافت برنامه هُمای</h2>
+      <p class="text-slate-400 text-sm mt-3" data-i18n="dl_subtitle">شفافیت مهم‌ترین اصل ماست. نسخه‌های اولیه در حال آماده‌سازی و کدنویسی دقیق هستند. برای آگاهی از نخستین انتشار، وضعیت را دنبال کنید.</p>
+    </div>
+
+    <div class="rounded-3xl liquid-glass p-6 sm:p-10 border border-brand-gold/30 flex flex-col justify-between relative overflow-hidden reveal">
+      <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-emerald/10 rounded-full blur-2xl"></div>
+
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-emerald flex-shrink-0">
+            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.996-3.4572c.1557-.2696.0633-.614-.2064-.7696-.269-.1557-.6135-.0633-.7692.2063l-2.0309 3.5177C15.3142 8.2325 13.708 7.9 12 7.9s-3.3142.3325-4.871 1.0186L5.098 5.4009c-.1557-.2696-.5002-.362-.7692-.2063-.2697.1556-.3621.5-.2064.7696l1.996 3.4572C2.6884 11.2868.3994 14.7931 0 19.0984h24c-.3994-4.3053-2.6884-7.8116-6.1185-9.777"/></svg>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-brand-emerald/10 border border-brand-emerald/30 text-brand-emerald font-mono flex-shrink-0" data-i18n="badge_soon_and">به‌زودی | Coming Soon</span>
+        </div>
+
+        <h3 class="text-xl font-bold text-white mb-2" data-i18n="dl_and_title">هُمای برای اندروید</h3>
+        <p class="text-slate-300 text-sm leading-relaxed mb-6" data-i18n="dl_and_desc">پشتیبانی از گوشی‌ها و تبلت‌های اندروید (نسخه ۸.۰ به بالا). سازگار با معماری‌های ARM64 و x86_64، بدون وابستگی به سرویس‌های گوگل.</p>
+
+        <div class="space-y-2 text-xs text-slate-400 mb-6 font-mono">
+          <div class="flex justify-between border-b border-white/5 pb-1"><span data-i18n="dl_format_label">فرمت انتشار:</span><span class="text-white">Standalone APK</span></div>
+          <div class="flex justify-between border-b border-white/5 pb-1"><span data-i18n="dl_cost_label">هزینه:</span><span class="text-brand-gold" data-i18n="dl_cost_val">رایگان و بدون تبلیغات</span></div>
+          <div class="flex justify-between border-b border-white/5 pb-1"><span data-i18n="dl_size_label">حجم تقریبی:</span><span class="text-slate-400" data-i18n="dl_size_val">نامشخص</span></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="openDevModal()" class="touch-target flex-1 py-3.5 px-4 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-void font-bold text-sm shadow-xl shadow-brand-gold/20 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+          <span class="truncate" data-i18n="btn_dl_and">نسخه اندروید — به‌زودی</span>
+        </button>
+        <a href="https://t.me/MRGhesamr" target="_blank" rel="noopener noreferrer" class="touch-target py-3.5 px-4 rounded-xl liquid-glass border border-brand-gold/40 text-brand-gold font-bold text-sm hover:border-brand-gold transition-all flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.89 8.9c-.14.65-.53.81-1.07.5l-2.9-2.14-1.4 1.35c-.15.16-.28.29-.58.29l.21-2.97 5.4-4.88c.24-.21-.05-.33-.37-.12l-6.68 4.2-2.88-.9c-.63-.2-.64-.63.13-.93l11.26-4.34c.52-.19.98.12.79.94z"/></svg>
+          <span data-i18n="btn_dl_telegram">کانال تلگرام @MRGhesamr</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative z-10 border-t border-white/10 py-8 px-3 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <div class="flex items-center gap-2">
+      <span class="text-brand-gold font-black">هُمای</span>
+      <span class="text-slate-600">•</span>
+      <span data-i18n="footer_copy">© ۲۰۲۵ HOMAY — ساخته‌شده با ♥ توسط MRGhesam</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="https://github.com/hesamCJ" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors font-mono">GitHub</a>
+      <a href="https://t.me/MRGhesamr" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors font-mono">Telegram</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DEV MODAL ============ -->
+<div id="devModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+  <div class="w-full max-w-md rounded-3xl liquid-glass border border-brand-gold/40 p-6 sm:p-8 relative">
+    <button onclick="closeDevModal()" class="absolute top-3 left-3 touch-target p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition-colors" aria-label="Close">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-2xl bg-brand-gold/20 border border-brand-gold/40 mx-auto flex items-center justify-center text-brand-gold mb-4">
+        <svg class="w-8 h-8" viewBox="0 0 100 100" fill="currentColor"><path d="M50 15 C55 35 70 45 88 45 C70 55 60 70 60 85 C52 70 45 55 50 15 Z"/><path d="M50 15 C45 35 30 45 12 45 C30 55 40 70 40 85 C48 70 55 55 50 15 Z"/></svg>
+      </div>
+      <h3 class="text-2xl font-black gold-gradient-text mb-2" data-i18n="modal_title">هُمای — به‌زودی</h3>
+      <p class="text-slate-300 text-sm leading-relaxed mb-6" data-i18n="modal_desc">نسخه اندروید هُمای در حال توسعه است. برای اطلاع از زمان انتشار، ما را در کانال‌های زیر دنبال کنید.</p>
+      <div class="flex flex-col gap-3">
+        <a href="https://t.me/MRGhesamr" target="_blank" rel="noopener noreferrer" class="touch-target py-3 px-4 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-void font-bold text-sm hover:brightness-110 flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.89 8.9c-.14.65-.53.81-1.07.5l-2.9-2.14-1.4 1.35c-.15.16-.28.29-.58.29l.21-2.97 5.4-4.88c.24-.21-.05-.33-.37-.12l-6.68 4.2-2.88-.9c-.63-.2-.64-.63.13-.93l11.26-4.34c.52-.19.98.12.79.94z"/></svg>
+          <span>@MRGhesamr</span>
+        </a>
+        <a href="https://github.com/hesamCJ" target="_blank" rel="noopener noreferrer" class="touch-target py-3 px-4 rounded-xl bg-white/5 border border-white/10 text-slate-200 font-bold text-sm hover:border-brand-gold/60 flex items-center justify-center gap-2 font-mono">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span>hesamCJ</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+/* ===================== 1) i18n ===================== */
+const i18n = {
+  fa: {
+    brand_fa:'هُمای', tagline:'موسیقی، به سبک تو',
+    nav_features:'ویژگی‌ها', nav_preview:'پیش‌نمایش زنده', nav_platform:'اندروید', nav_story:'فلسفه و اصالت', nav_download:'دریافت',
+    ambient_btn:'صدای امبینت',
+    hero_badge:'نسل نو پخش‌کننده موسیقی آفلاین ایرانی',
+    hero_title_1:'هُمای؛', hero_title_2:'موسیقی، به سبک تو',
+    hero_desc:'تجربه‌ای ناب و بدون وابستگی به اینترنت و سرویس‌های ابری. هُمای با معماری بومی، طراحی شیشه‌ای سیال (Liquid Glass)، اکولایزر اختصاصی و مدیریت هوشمند فایل‌ها، حس اصیل و واقعی مالکیت موسیقی را به شما بازمی‌گرداند.',
+    heritage_badge:'برخاسته از نغمه‌های کهن ایران با نگاهی جسورانه به فناوری فردا',
+    hero_cta_android:'نسخه اندروید (به‌زودی)', hero_cta_explore:'تست زنده شبیه‌ساز',
+    badge_offline:'۱۰۰٪ آفلاین و محلی', badge_no_ads:'بدون تبلیغات و ردیابی', badge_liquid:'رابط Liquid Glass',
+    mockup_header_sub:'آرشیو محلی هُمای', mockup_header_title:'دستگاه همایون',
+    mockup_badge:'بی‌کلام', mockup_song:'پرواز سیمرغ', mockup_artist:'شاهکار سنتی ایران',
+    mockup_now_playing:'نغمه‌های ماندگار', mockup_storage_label:'آرشیو شخصی حافظه دستگاه',
+    feat_badge:'امکانات و معماری فنی', feat_title:'طراحی‌شده برای عاشقان واقعی موسیقی',
+    feat_subtitle:'ده بخش اساسی هُمای با وسواس مهندسی و هویت بصری اصیل بازطراحی شده است تا تجربه‌ای فراتر از پخش‌کننده‌های معمولی خلق شود.',
+    f1_title:'۱۰۰٪ آفلاین و مستقل', f1_desc:'بدون نیاز به ثبت‌نام اجباری، حساب ابری یا اینترنت. فایل‌های صوتی شما همیشه در دسترس است.',
+    f2_title:'آرشیو و کتابخانه هوشمند', f2_desc:'دسته‌بندی هوشمند بر اساس پوشه، هنرمند، آلبوم، دستگاه‌های موسیقی و تاریخچه آهنگ‌ها.',
+    f3_title:'پلی‌لیست‌ها و صف پخش', f3_desc:'ایجاد، شخصی‌سازی، مرتب‌سازی صف با کشیدن و رها کردن و دسترسی به آهنگ‌های محبوب.',
+    f4_title:'طراحی شیشه‌ای Liquid Glass', f4_desc:'بلور سینمایی، نورپردازی بازتابی متناسب با رنگ کاور آلبوم و خطوط زرین چشم‌نواز.',
+    f5_title:'طیف‌نگار و ویژوالایزر صوتی', f5_desc:'انیمیشن‌های واکنش‌گرا به ضرباهنگ موسیقی متناسب با موتور پخش زنده.',
+    f6_title:'متن ترانه‌های همگام (LRC)', f6_desc:'پشتیبانی از متن‌های همگام کارائوکه و متون تعبیه‌شده در تگ‌های صوتی با پیمایش روان.',
+    f7_title:'پیشنهادات هوشمند محلی', f7_desc:'کشف مجدد قطعات بر اساس عادات شنیداری شما بدون نیاز به اتصال به اینترنت.',
+    f8_title:'کنترل‌های پیشرفته صدا', f8_desc:'پخش بدون شکاف (Gapless)، تایمر خواب، تغییر سرعت و تنظیم بالانس کانال‌ها.',
+    f9_title:'حریم خصوصی و عدم رهگیری', f9_desc:'اطلاعات منحصراً روی گوشی شما باقی می‌ماند. صفر درصد ارسال اطلاعات به خارج.',
+    f10_title:'بهینه‌سازی برای اندروید', f10_desc:'یکپارچگی با نوتیفیکیشن، ویجت‌های صفحه قفل و کنترل‌های Media Style اندروید ۱۳ تا ۱۵.',
+    plat_badge:'پلتفرم اختصاصی', plat_title:'هُمای برای اندروید',
+    plat_subtitle:'هُمای برای اندروید به‌صورت اختصاصی با معماری بومی Kotlin طراحی می‌شود تا حداکثر کارایی باتری و کیفیت صدای بی‌نقص (Hi-Res) را تضمین کند.',
+    android_title:'HOMAY برای اندروید', status_beta_soon:'وضعیت: در حال توسعه فعال — به‌زودی',
+    android_desc:'در اندروید، هُمای از نهایت آزادی سیستم‌عامل برای اسکن سریع دایرکتوری‌های سفارشی، کارت حافظه (SD Card)، مدیریت همگام پوشه‌ها، ویجت‌های تعاملی صفحه قفل، و اتصال مستقیم به اکولایزر سیستم بهره می‌برد.',
+    and_f1_title:'پیمایش پوشه‌ای (Folder Browsing)', and_f1_desc:'امکان تعریف مسیرهای محلی اختصاصی و کارت حافظه',
+    and_f2_title:'کنترل کامل نوتیفیکیشن و قفل', and_f2_desc:'Media Notification یکپارچه با Android 13/14/15',
+    and_f3_title:'پخش در پس‌زمینه بدون افت کیفیت', and_f3_desc:'سرویس بهینه‌سازی‌شده برای عدم تخلیه باتری',
+    and_f4_title:'هماهنگی با متن ترانه‌های LRC', and_f4_desc:'تشخیص خودکار فایل‌های lrc محلی',
+    btn_notify_android:'اطلاع‌رسانی انتشار بتا (به‌زودی)', android_pkg:'توزیع: APK مستقل و امن',
+    and_mock_sub:'اندروید ۸ تا ۱۵ پشتیبانی کامل', and_notif_title:'هُمای | در حال پخش',
+    and_notif_song:'سرانداز — پرویز مشکاتیان', and_notif_album:'آلبوم دستان | دستگاه چهارگاه',
+    and_folders_label:'پوشه‌های اسکن‌شده اخیر',
+    sim_badge:'تجربه لمسی و تعاملی', sim_title:'شبیه‌ساز زنده نرم‌افزار هُمای',
+    sim_subtitle:'صفحات مختلف را ورق بزنید، دکمه پخش را فشار دهید تا نوای آرامش‌بخش سنتور و سازهای تار ایرانی به گوش برسد و ویژوالایزر زنده به حرکت درآید!',
+    sim_tab_player:'پخش', sim_tab_lyrics:'متن', sim_tab_library:'آرشیو', sim_tab_playlists:'لیست‌ها',
+    sim_lyrics_badge:'متن همگام‌سازی‌شده (LRC)', sim_lyrics_poet:'شعر: مولانا / آواز: همایون',
+    sim_lyrics_sync_note:'پیمایش خودکار مطابق با ضرباهنگ آهنگ',
+    sim_lib_title:'آرشیو محلی (دستگاه)',
+    sim_folder1:'موسیقی سنتی و اصیل', sim_folder2:'تکنوازی تار و سنتور', sim_folder3:'کلاسیک و ارکسترال',
+    sim_recent_label:'قطعات اخیراً اسکن‌شده:',
+    sim_recent1:'۱. تصنیف شیدایی — شجریان', sim_recent2:'۲. بوی نوروز — کیهان کلهر',
+    sim_pl_title:'پلی‌لیست‌های اختصاصی', sim_pl_new:'+ جدید',
+    sim_pl1:'محبوب‌ترین‌های من (Favorites)', sim_pl2:'آرامش شبانه', sim_pl3:'تمرکز، طراحی و کدنویسی',
+    sim_nav_player:'پخش‌کننده', sim_nav_folders:'پوشه‌ها', sim_nav_playlists:'لیست‌ها',
+    sim_audio_note:'موتور صوتی وب به صورت زنده آکوردهای همایون و چهارگاه را شبیه‌سازی می‌کند.',
+    story_quote:'«هُمای برای موسیقی‌ای ساخته می‌شود که متعلق به خود توست؛ تجربه‌ای شخصی، آفلاین و متفاوت، با الهام از هویت ایرانی و نگاهی به آینده.»',
+    p1_title:'بدون وابستگی به اینترنت', p1_desc:'موسیقی باید در سفر، کوهستان یا هنگام قطعی اینترنت بدون لکنت پخش شود.',
+    p2_title:'تجربه شخصی و قابل‌تنظیم', p2_desc:'کنترل کامل اکولایزر، تم ظاهری، برچسب‌ها و پوشه‌بندی مطابق سلیقه شما.',
+    p3_title:'هویت ایرانی با زبان مدرن', p3_desc:'طراحی اصیل، وقار ایرانی و استفاده هوشمندانه از امواج صوتی سبز، سپید و سرخ.',
+    p4_title:'حریم خصوصی و مالکیت داده', p4_desc:'هیچ داده‌ای فروخته نمی‌شود، هیچ ردیابی پنهانی و هوش مصنوعی ابری وجود ندارد.',
+    dl_badge:'وضعیت انتشار و دریافت', dl_title:'دریافت برنامه هُمای',
+    dl_subtitle:'شفافیت مهم‌ترین اصل ماست. نسخه‌های اولیه در حال آماده‌سازی و کدنویسی دقیق هستند. برای آگاهی از نخستین انتشار، وضعیت را دنبال کنید.',
+    badge_soon_and:'به‌زودی | Coming Soon', dl_and_title:'هُمای برای اندروید',
+    dl_and_desc:'پشتیبانی از گوشی‌ها و تبلت‌های اندروید (نسخه ۸.۰ به بالا). سازگار با معماری‌های ARM64 و x86_64، بدون وابستگی به سرویس‌های گوگل.',
+    dl_format_label:'فرمت انتشار:', dl_cost_label:'هزینه:', dl_cost_val:'رایگان و بدون تبلیغات',
+    dl_size_label:'حجم تقریبی:', dl_size_val:'نامشخص',
+    btn_dl_and:'نسخه اندروید — به‌زودی', btn_dl_telegram:'کانال تلگرام @MRGhesamr',
+    footer_copy:'© ۲۰۲۵ HOMAY — ساخته‌شده با ♥ توسط MRGhesam',
+    modal_title:'هُمای — به‌زودی',
+    modal_desc:'نسخه اندروید هُمای در حال توسعه است. برای اطلاع از زمان انتشار، ما را در کانال‌های زیر دنبال کنید.'
+  },
+  en: {
+    brand_fa:'HOMAY', tagline:'Music, Your Way',
+    nav_features:'Features', nav_preview:'Live Preview', nav_platform:'Android', nav_story:'Philosophy', nav_download:'Download',
+    ambient_btn:'Ambient Sound',
+    hero_badge:'Next-gen offline music player for Iranians',
+    hero_title_1:'HOMAY;', hero_title_2:'Music, Your Way',
+    hero_desc:'A pure experience with no dependency on internet or cloud services. HOMAY brings back the authentic sense of music ownership with native architecture, Liquid Glass design, custom equalizer, and smart file management.',
+    heritage_badge:'Rooted in ancient Persian melodies, gazing boldly at tomorrow\'s tech',
+    hero_cta_android:'Android Version (Coming Soon)', hero_cta_explore:'Try Live Simulator',
+    badge_offline:'100% Offline & Local', badge_no_ads:'No Ads, No Tracking', badge_liquid:'Liquid Glass UI',
+    mockup_header_sub:'HOMAY Local Archive', mockup_header_title:'Homayoun Device',
+    mockup_badge:'Instrumental', mockup_song:'Simorgh Flight', mockup_artist:'Persian Classical Masterpiece',
+    mockup_now_playing:'Timeless Melodies', mockup_storage_label:'Personal Device Archive',
+    feat_badge:'Features & Architecture', feat_title:'Crafted for True Music Lovers',
+    feat_subtitle:'Ten core sections of HOMAY are rebuilt with engineering rigor and authentic visual identity to create an experience beyond ordinary players.',
+    f1_title:'100% Offline & Independent', f1_desc:'No mandatory sign-up, no cloud account, no internet. Your audio files are always available.',
+    f2_title:'Smart Library & Archive', f2_desc:'Smart categorization by folder, artist, album, Persian dastgah, and listening history.',
+    f3_title:'Playlists & Queue', f3_desc:'Create, customize, drag-and-drop reorder, and access your favorites.',
+    f4_title:'Liquid Glass Design', f4_desc:'Cinematic glass, album-cover-adaptive lighting, and elegant golden accents.',
+    f5_title:'Audio Visualizer & Spectrum', f5_desc:'Beat-reactive animations driven by the live playback engine.',
+    f6_title:'Synchronized Lyrics (LRC)', f6_desc:'Karaoke-style synced lyrics and embedded audio tags with smooth scrolling.',
+    f7_title:'Local Smart Recommendations', f7_desc:'Rediscover tracks based on your listening habits, no internet required.',
+    f8_title:'Advanced Audio Controls', f8_desc:'Gapless playback, sleep timer, playback speed, and channel balance.',
+    f9_title:'Privacy & No Tracking', f9_desc:'All data stays on your phone. Zero data sent externally.',
+    f10_title:'Android Optimization', f10_desc:'Notification integration, lock-screen widgets, and Media Style controls on Android 13–15.',
+    plat_badge:'Dedicated Platform', plat_title:'HOMAY for Android',
+    plat_subtitle:'HOMAY for Android is built natively in Kotlin to guarantee maximum battery efficiency and flawless Hi-Res audio quality.',
+    android_title:'HOMAY for Android', status_beta_soon:'Status: Actively in development — Coming Soon',
+    android_desc:'On Android, HOMAY leverages the OS freedom for fast custom directory scanning, SD Card access, folder sync management, interactive lock-screen widgets, and direct integration with the system equalizer.',
+    and_f1_title:'Folder Browsing', and_f1_desc:'Define custom local paths and SD card locations',
+    and_f2_title:'Full Notification & Lock Control', and_f2_desc:'Unified Media Notification for Android 13/14/15',
+    and_f3_title:'Background Playback, Zero Quality Loss', and_f3_desc:'Battery-optimized background service',
+    and_f4_title:'LRC Lyrics Sync', and_f4_desc:'Automatic detection of local lrc files',
+    btn_notify_android:'Notify Me on Beta Release (Coming Soon)', android_pkg:'Distribution: Standalone APK, Secure',
+    and_mock_sub:'Android 8 to 15 Fully Supported', and_notif_title:'HOMAY | Now Playing',
+    and_notif_song:'Sarandaz — Parviz Meshkatian', and_notif_album:'Dastan Album | Chahargah Dastgah',
+    and_folders_label:'Recently Scanned Folders',
+    sim_badge:'Touch & Interactive', sim_title:'HOMAY Live Simulator',
+    sim_subtitle:'Browse pages, press play to hear the soothing Persian santur and tar sounds, and watch the live visualizer come alive!',
+    sim_tab_player:'Player', sim_tab_lyrics:'Lyrics', sim_tab_library:'Library', sim_tab_playlists:'Playlists',
+    sim_lyrics_badge:'Synchronized Lyrics (LRC)', sim_lyrics_poet:'Poet: Rumi / Vocals: Homayoun',
+    sim_lyrics_sync_note:'Auto-scroll matched to the beat',
+    sim_lib_title:'Local Archive (Device)',
+    sim_folder1:'Traditional & Classical', sim_folder2:'Tar & Santur Solos', sim_folder3:'Classical & Orchestral',
+    sim_recent_label:'Recently Scanned Tracks:',
+    sim_recent1:'1. Shydaei — Shajarian', sim_recent2:'2. Bouye Nowruz — Kayhan Kalhor',
+    sim_pl_title:'Custom Playlists', sim_pl_new:'+ New',
+    sim_pl1:'My Favorites', sim_pl2:'Night Calm', sim_pl3:'Focus & Coding',
+    sim_nav_player:'Player', sim_nav_folders:'Folders', sim_nav_playlists:'Playlists',
+    sim_audio_note:'The web audio engine synthesizes Homayoun and Chahargah chords live.',
+    story_quote:'"HOMAY is built for music that belongs to you; a personal, offline, and different experience, inspired by Iranian identity and looking to the future."',
+    p1_title:'No Internet Dependency', p1_desc:'Music should play smoothly on trips, in mountains, or during outages.',
+    p2_title:'Personal & Customizable', p2_desc:'Full control over equalizer, theme, tags, and folder structure.',
+    p3_title:'Iranian Identity, Modern Language', p3_desc:'Authentic design, Iranian dignity, and smart use of green, white, and red sound waves.',
+    p4_title:'Privacy & Data Ownership', p4_desc:'No data is sold, no hidden tracking, no cloud AI.',
+    dl_badge:'Release Status & Download', dl_title:'Download HOMAY',
+    dl_subtitle:'Transparency is our top priority. Early versions are being carefully prepared. Follow the status to know about the first release.',
+    badge_soon_and:'Coming Soon', dl_and_title:'HOMAY for Android',
+    dl_and_desc:'Supports Android phones and tablets (version 8.0 and above). Compatible with ARM64 and x86_64 architectures, no Google services dependency.',
+    dl_format_label:'Release Format:', dl_cost_label:'Cost:', dl_cost_val:'Free & No Ads',
+    dl_size_label:'Approx. Size:', dl_size_val:'TBD',
+    btn_dl_and:'Android Version — Coming Soon', btn_dl_telegram:'Telegram Channel @MRGhesamr',
+    footer_copy:'© 2025 HOMAY — Crafted with ♥ by MRGhesam',
+    modal_title:'HOMAY — Coming Soon',
+    modal_desc:'HOMAY for Android is currently in development. Follow us on the channels below to know when it launches.'
+  }
+};
+
+let currentLang = 'fa';
+function applyLanguage(lang) {
+  currentLang = lang;
+  const dict = i18n[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+  document.getElementById('langLabel').textContent = lang === 'fa' ? 'EN' : 'فا';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+}
+document.getElementById('langToggleBtn').addEventListener('click', () => {
+  applyLanguage(currentLang === 'fa' ? 'en' : 'fa');
+});
+
+/* ===================== 2) Mobile menu ===================== */
+function closeMobileMenu() {
+  document.getElementById('mobileDrawer').classList.add('hidden');
+  document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+}
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  const d = document.getElementById('mobileDrawer');
+  const isHidden = d.classList.toggle('hidden');
+  document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(!isHidden));
+});
+document.querySelectorAll('#mobileDrawer a[href^="#"]').forEach(a => {
+  a.addEventListener('click', () => setTimeout(closeMobileMenu, 100));
+});
+
+/* ===================== 3) Dev modal ===================== */
+function openDevModal() {
+  const m = document.getElementById('devModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeDevModal() {
+  const m = document.getElementById('devModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+document.getElementById('devModal').addEventListener('click', (e) => {
+  if (e.target.id === 'devModal') closeDevModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDevModal();
+});
+
+/* ===================== 4) Reveal on scroll ===================== */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ===================== 5) Heritage waves canvas ===================== */
+(function initWaves() {
+  const canvas = document.getElementById('heritageWavesCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0;
+  function resize() {
+    w = canvas.width = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+    h = canvas.height = window.innerHeight * Math.min(window.devicePixelRatio || 1, 2);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const waves = [
+    { color: 'rgba(230,194,96,0.35)', amp: 18, freq: 0.008, speed: 0.4, yOff: 0.35 },
+    { color: 'rgba(30,168,150,0.28)', amp: 24, freq: 0.006, speed: 0.28, yOff: 0.5 },
+    { color: 'rgba(225,29,72,0.18)', amp: 30, freq: 0.004, speed: 0.2, yOff: 0.65 }
+  ];
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    waves.forEach((wave, idx) => {
+      ctx.beginPath();
+      ctx.strokeStyle = wave.color;
+      ctx.lineWidth = 1.5 * Math.min(window.devicePixelRatio || 1, 2);
+      for (let x = 0; x <= w; x += 4) {
+        const y = h * wave.yOff
+          + Math.sin(x * wave.freq + t * wave.speed + idx) * wave.amp
+          + Math.sin(x * wave.freq * 0.5 + t * wave.speed * 0.7) * wave.amp * 0.5;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+    t += 0.5;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ===================== 6) Ambient sound ===================== */
+const ambient = { ctx: null, nodes: [], isOn: false };
+function toggleAmbient() {
+  if (!ambient.ctx) {
+    ambient.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (ambient.ctx.state === 'suspended') ambient.ctx.resume();
+  if (ambient.isOn) {
+    ambient.nodes.forEach(n => {
+      try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch(e){}
+    });
+    ambient.nodes = [];
+    ambient.isOn = false;
+    document.getElementById('ambientSoundBtn').classList.remove('bg-brand-gold/15');
+  } else {
+    const t = ambient.ctx.currentTime;
+    const masterGain = ambient.ctx.createGain();
+    masterGain.gain.value = 0.08;
+    masterGain.connect(ambient.ctx.destination);
+    // 3 detuned pad oscillators
+    const freqs = [130.81, 196.00, 261.63]; // C3, G3, C4
+    freqs.forEach((f, i) => {
+      const osc = ambient.ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = f;
+      const g = ambient.ctx.createGain();
+      g.gain.value = 0.3;
+      // Slow LFO for subtle movement
+      const lfo = ambient.ctx.createOscillator();
+      lfo.frequency.value = 0.1 + i * 0.05;
+      const lfoGain = ambient.ctx.createGain();
+      lfoGain.gain.value = 2;
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start(t);
+      lfo.start(t);
+      ambient.nodes.push(osc, lfo, g);
+    });
+    ambient.nodes.push(masterGain);
+    ambient.isOn = true;
+    document.getElementById('ambientSoundBtn').classList.add('bg-brand-gold/15');
+  }
+  updateSoundBars();
+}
+document.getElementById('ambientSoundBtn').addEventListener('click', toggleAmbient);
+
+function updateSoundBars() {
+  const bars = document.querySelectorAll('#soundBars span');
+  bars.forEach((b, i) => {
+    if (ambient.isOn) {
+      b.style.animation = `barPulse ${0.6 + i * 0.15}s ease-in-out infinite`;
+      b.style.transformOrigin = 'bottom';
+    } else {
+      b.style.animation = '';
+    }
+  });
+}
+// Add keyframe dynamically
+const styleEl = document.createElement('style');
+styleEl.textContent = `@keyframes barPulse { 0%, 100% { transform: scaleY(0.5); } 50% { transform: scaleY(1); } }`;
+document.head.appendChild(styleEl);
+
+/* ===================== 7) Simulator screens ===================== */
+let simScreen = 'player';
+function switchSimScreen(name) {
+  simScreen = name;
+  ['player', 'lyrics', 'library', 'playlists'].forEach(s => {
+    document.getElementById('simScreen-' + s).classList.toggle('hidden', s !== name);
+    const tab = document.getElementById('simTab-' + s);
+    if (tab) {
+      if (s === name) {
+        tab.className = 'px-2 py-1 rounded-lg bg-brand-gold text-brand-void font-bold transition-all';
+      } else {
+        tab.className = 'px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-all';
+      }
+    }
+  });
+  if (name === 'lyrics') renderLyrics();
+}
+
+/* ===================== 8) Simulator audio engine ===================== */
+const TRACKS = [
+  {
+    title: 'سرود جاودانگی — سه‌تار و سنتور',
+    artist: 'موسیقی دستگاهی ایران | گوشه همایون',
+    scale: [0, 2, 3, 5, 7, 8, 11, 12], // Homayoun-ish
+    root: 261.63, // C4
+    bpm: 72,
+    pattern: [
+      [0, 2], [2, 1], [4, 2], [3, 1], [5, 2], [4, 1], [3, 2], [1, 1],
+      [0, 2], [2, 1], [4, 2], [5, 1], [7, 2], [5, 1], [4, 2], [2, 1],
+      [3, 2], [4, 1], [5, 2], [7, 1], [4, 3], [0, 2], [2, 2], [0, 4]
+    ]
+  },
+  {
+    title: 'نغمه همایون — تکنوازی سنتور',
+    artist: 'دستگاه همایون | اجرای معاصر',
+    scale: [0, 2, 3, 5, 7, 8, 10, 12],
+    root: 293.66, // D4
+    bpm: 84,
+    pattern: [
+      [0, 1], [2, 1], [3, 1], [4, 2], [2, 1], [0, 2], [4, 2], [5, 1],
+      [7, 2], [5, 1], [4, 2], [3, 1], [2, 2], [0, 3], [1, 1], [2, 2]
+    ]
+  },
+  {
+    title: 'چهارگاه — تار و سه‌تار',
+    artist: 'دستگاه چهارگاه | شنیدنی',
+    scale: [0, 2, 3, 5, 7, 8, 11, 12],
+    root: 349.23, // F4
+    bpm: 66,
+    pattern: [
+      [0, 2], [3, 1], [4, 2], [2, 1], [5, 2], [7, 1], [4, 2], [3, 2],
+      [0, 1], [2, 1], [3, 1], [4, 1], [5, 2], [4, 2], [2, 3], [0, 4]
+    ]
+  },
+  {
+    title: 'ابوعطا — سنتور و تنبک',
+    artist: 'دستگاه ابوعطا | آرامش‌بخش',
+    scale: [0, 2, 3, 5, 7, 9, 10, 12],
+    root: 220.00, // A3
+    bpm: 78,
+    pattern: [
+      [0, 2], [2, 1], [3, 2], [4, 1], [5, 2], [4, 1], [2, 2], [3, 1],
+      [0, 3], [2, 2], [4, 2], [5, 2], [3, 2], [0, 4]
+    ]
+  }
+];
+
+const engine = {
+  ctx: null,
+  analyser: null,
+  masterGain: null,
+  isPlaying: false,
+  trackIndex: 0,
+  stepIndex: 0,
+  stepTimer: null,
+  startedAt: 0,
+  durationSec: 240, // approx for progress display
+  currentNotes: [],
+
+  init() {
+    if (this.ctx) return;
+    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    this.analyser = this.ctx.createAnalyser();
+    this.analyser.fftSize = 256;
+    this.analyser.smoothingTimeConstant = 0.75;
+    this.masterGain = this.ctx.createGain();
+    this.masterGain.gain.value = 0.25;
+    this.masterGain.connect(this.analyser);
+    this.analyser.connect(this.ctx.destination);
+  },
+
+  noteFreq(track, degree) {
+    const semis = track.scale[degree % track.scale.length] + Math.floor(degree / track.scale.length) * 12;
+    return track.root * Math.pow(2, semis / 12);
+  },
+
+  playNote(freq, durationSec, velocity, type) {
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const osc2 = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    const filter = this.ctx.createBiquadFilter();
+
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    osc2.type = 'triangle';
+    osc2.frequency.value = freq * 2; // octave harmonic
+
+    filter.type = 'lowpass';
+    filter.frequency.value = 2400;
+    filter.Q.value = 1;
+
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(velocity, t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0008, t + durationSec);
+
+    const osc2Gain = this.ctx.createGain();
+    osc2Gain.gain.value = 0.18;
+
+    osc.connect(filter);
+    osc2.connect(osc2Gain);
+    osc2Gain.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.masterGain);
+
+    osc.start(t);
+    osc2.start(t);
+    osc.stop(t + durationSec + 0.1);
+    osc2.stop(t + durationSec + 0.1);
+
+    this.currentNotes.push({ osc, osc2, gain });
+    setTimeout(() => {
+      this.currentNotes = this.currentNotes.filter(n => n.osc !== osc);
+    }, durationSec * 1000 + 200);
+  },
+
+  scheduleNextStep() {
+    if (!this.isPlaying) return;
+    const track = TRACKS[this.trackIndex];
+    const pattern = track.pattern;
+    const [degree, beats] = pattern[this.stepIndex % pattern.length];
+
+    const beatSec = 60 / track.bpm;
+    const dur = beats * beatSec;
+
+    // Play main note
+    const freq = this.noteFreq(track, degree);
+    this.playNote(freq, dur * 0.95, 0.5, 'sine');
+
+    // Optional drone on beat 0
+    if (this.stepIndex % 8 === 0) {
+      this.playNote(this.noteFreq(track, 0) * 0.5, dur * 4, 0.15, 'sine');
+    }
+
+    this.stepIndex++;
+    this.stepTimer = setTimeout(() => this.scheduleNextStep(), dur * 1000);
+  },
+
+  start() {
+    this.init();
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    this.isPlaying = true;
+    this.startedAt = Date.now();
+    this.scheduleNextStep();
+  },
+
+  stop() {
+    this.isPlaying = false;
+    if (this.stepTimer) clearTimeout(this.stepTimer);
+    this.stepTimer = null;
+    this.currentNotes.forEach(n => {
+      try {
+        n.gain.gain.exponentialRampToValueAtTime(0.0008, this.ctx.currentTime + 0.1);
+        n.osc.stop(this.ctx.currentTime + 0.15);
+        n.osc2.stop(this.ctx.currentTime + 0.15);
+      } catch(e){}
+    });
+    this.currentNotes = [];
+  },
+
+  next() {
+    const wasPlaying = this.isPlaying;
+    this.stop();
+    this.trackIndex = (this.trackIndex + 1) % TRACKS.length;
+    this.stepIndex = 0;
+    updateTrackUI();
+    if (wasPlaying) setTimeout(() => this.start(), 150);
+  },
+
+  prev() {
+    const wasPlaying = this.isPlaying;
+    this.stop();
+    this.trackIndex = (this.trackIndex - 1 + TRACKS.length) % TRACKS.length;
+    this.stepIndex = 0;
+    updateTrackUI();
+    if (wasPlaying) setTimeout(() => this.start(), 150);
+  },
+
+  setTrack(i) {
+    this.stop();
+    this.trackIndex = i;
+    this.stepIndex = 0;
+    updateTrackUI();
+  }
+};
+
+function updateTrackUI() {
+  const track = TRACKS[engine.trackIndex];
+  document.getElementById('simTrackTitle').textContent = track.title;
+  document.getElementById('simTrackArtist').textContent = track.artist;
+  const totalSec = (track.pattern.reduce((a, p) => a + p[1], 0)) * (60 / track.bpm);
+  document.getElementById('simTimeTotal').textContent = formatTime(totalSec);
+}
+
+function formatTime(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function toggleSimAudio() {
+  if (engine.isPlaying) {
+    engine.stop();
+    document.getElementById('simPlayIcon').classList.remove('hidden');
+    document.getElementById('simPauseIcon').classList.add('hidden');
+    document.getElementById('simVinylDisc').style.animation = 'none';
+  } else {
+    engine.start();
+    document.getElementById('simPlayIcon').classList.add('hidden');
+    document.getElementById('simPauseIcon').classList.remove('hidden');
+    document.getElementById('simVinylDisc').style.animation = 'spin 4s linear infinite';
+  }
+}
+function simNextTrack() { engine.next(); }
+function simPrevTrack() { engine.prev(); }
+
+function updateScrubberProgress(v) {
+  // visual only; but update elapsed display
+  const total = (TRACKS[engine.trackIndex].pattern.reduce((a, p) => a + p[1], 0)) * (60 / TRACKS[engine.trackIndex].bpm);
+  const cur = total * (v / 100);
+  document.getElementById('simTimeElapsed').textContent = formatTime(cur);
+}
+
+/* Update elapsed time as playing */
+setInterval(() => {
+  if (!engine.isPlaying) return;
+  const track = TRACKS[engine.trackIndex];
+  const total = track.pattern.reduce((a, p) => a + p[1], 0) * (60 / track.bpm);
+  const elapsed = ((Date.now() - engine.startedAt) / 1000) % total;
+  document.getElementById('simTimeElapsed').textContent = formatTime(elapsed);
+  const scrubber = document.getElementById('simScrubber');
+  if (scrubber && !scrubber.matches(':active')) {
+    scrubber.value = Math.round((elapsed / total) * 100);
+  }
+}, 500);
+
+/* Visualizer */
+(function initVisualizer() {
+  const canvas = document.getElementById('simAudioCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.width = rect.width * dpr;
+    h = canvas.height = rect.height * dpr;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function draw() {
+    requestAnimationFrame(draw);
+    ctx.clearRect(0, 0, w, h);
+    if (!engine.analyser) return;
+    const bufferLength = engine.analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+    engine.analyser.getByteFrequencyData(dataArray);
+
+    const barCount = 32;
+    const barWidth = w / barCount;
+    for (let i = 0; i < barCount; i++) {
+      const v = dataArray[Math.floor(i * bufferLength / barCount)] / 255;
+      const barH = v * h * 0.85 + 2;
+      const gradient = ctx.createLinearGradient(0, h, 0, h - barH);
+      gradient.addColorStop(0, 'rgba(30, 168, 150, 0.9)');
+      gradient.addColorStop(0.5, 'rgba(230, 194, 96, 0.95)');
+      gradient.addColorStop(1, 'rgba(255, 246, 214, 1)');
+      ctx.fillStyle = gradient;
+      const x = i * barWidth + 1;
+      ctx.fillRect(x, h - barH, barWidth - 2, barH);
+    }
+  }
+  draw();
+})();
+
+/* Lyrics */
+const LYRICS = [
+  { t: 0, text: 'در هوای تو نفس می‌کشم' },
+  { t: 8, text: 'نغمه‌ای از دلِ شب می‌سرایم' },
+  { t: 16, text: 'سازِ همایون ز دلِ خاک' },
+  { t: 24, text: 'می‌خروشد به هوایِ وصال' },
+  { t: 32, text: 'ای نسیمِ سحری، پیغام آر' },
+  { t: 40, text: 'از دیارِ کهن، از یادگار' },
+  { t: 48, text: 'سنتور و تار، هم‌نوا با من' },
+  { t: 56, text: 'می‌نوازند غزل‌های زمان' },
+  { t: 64, text: 'جانِ موسیقی ایرانی' },
+  { t: 72, text: 'در رگِ لحظه‌ها می‌جوشد' }
+];
+
+let lyricsRendered = false;
+function renderLyrics() {
+  if (lyricsRendered) return;
+  lyricsRendered = true;
+  const container = document.getElementById('simLyricsContainer');
+  LYRICS.forEach((line, i) => {
+    const p = document.createElement('p');
+    p.className = 'text-slate-400 transition-all duration-500 leading-relaxed';
+    p.textContent = line.text;
+    p.dataset.index = i;
+    container.appendChild(p);
+  });
+  setInterval(() => {
+    if (simScreen !== 'lyrics' || !engine.isPlaying) return;
+    const elapsed = (Date.now() - engine.startedAt) / 1000;
+    let active = 0;
+    LYRICS.forEach((l, i) => { if (elapsed >= l.t) active = i; });
+    container.querySelectorAll('p').forEach((p, i) => {
+      if (i === active) {
+        p.className = 'text-brand-gold font-bold transition-all duration-500 leading-relaxed scale-105';
+      } else {
+        p.className = 'text-slate-500 transition-all duration-500 leading-relaxed';
+      }
+    });
+  }, 400);
+}
+
+/* Init */
+updateTrackUI();
+</script>
+</body>
+</html>

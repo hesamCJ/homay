@@ -23,7 +23,7 @@ A premium offline music player for Android, inspired by Persian heritage and bui
 
 Built from scratch with Jetpack Compose, Media3, and a custom design system inspired by Persian art and architecture.
 
-> **Status:** 🚧 In active development. Not yet released. Follow this repository or [Telegram](https://t.me/MRGhesamr) for the first public beta.
+> **Status:** 🚧 In active development. Not yet released. Follow this repository or [Telegram](https://t.me/mrgshoporg) for the first public beta.
 
 ---
 
